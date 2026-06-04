@@ -1,0 +1,94 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Students</p>
+      <h1>Edit student</h1>
+      <p>Review old data on the left, edit new values on the right.</p>
+    </div>
+
+    <a pButton routerLink="/students" severity="secondary" [outlined]="true">
+      <span pButtonLabel>Back to List</span>
+    </a>
+  </div>
+
+  <div class="update-layout">
+    <div class="old-data">
+      <h2 class="section-title">Old Data</h2>
+      <div class="old-card">
+        <div class="old-item">
+          <span class="old-label">ID</span>
+          <span class="old-value">{{ originalStudent.id }}</span>
+        </div>
+        <div class="old-item">
+          <span class="old-label">Name</span>
+          <span class="old-value">{{ originalStudent.name }}</span>
+        </div>
+        <div class="old-item">
+          <span class="old-label">Age</span>
+          <span class="old-value">{{ originalStudent.age }} years</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="new-data">
+      <h2 class="section-title">New Data</h2>
+      <form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)" class="student-form">
+        <div class="field">
+          <label for="id">ID</label>
+          <input
+            pInputText
+            type="number"
+            id="id"
+            name="id"
+            [(ngModel)]="student.id"
+            #idModel="ngModel"
+            required
+            [invalid]="idModel.invalid && (idModel.touched || studentForm.submitted)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            pInputText
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="student.name"
+            #nameModel="ngModel"
+            required
+            minlength="2"
+            [invalid]="nameModel.invalid && (nameModel.touched || studentForm.submitted)"
+          />
+        </div>
+
+        <div class="field">
+          <label for="age">Age</label>
+          <input
+            pInputText
+            type="number"
+            id="age"
+            name="age"
+            [(ngModel)]="student.age"
+            #ageModel="ngModel"
+            required
+            min="1"
+            [invalid]="ageModel.invalid && (ageModel.touched || studentForm.submitted)"
+          />
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-msg">{{ errorMessage }}</div>
+        }
+        <div class="actions">
+          <button pButton type="submit" [disabled]="submitting">
+            @if (submitting) {
+              <i class="pi pi-spin pi-spinner" pButtonIcon></i>
+            }
+            <span pButtonLabel>{{ submitting ? 'Updating…' : 'Update Student' }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.5rem;
+}
+
+:host ::ng-deep .student-table {
+  border-radius: 18px;
+  overflow: hidden;
+}

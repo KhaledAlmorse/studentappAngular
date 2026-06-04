@@ -1,0 +1,65 @@
+<section class="page narrow">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Students</p>
+      <h1>Add student</h1>
+      <p>Create a new student record and return to the list automatically.</p>
+    </div>
+
+    <a pButton routerLink="/students" severity="secondary" [outlined]="true">
+      <span pButtonLabel>Back to List</span>
+    </a>
+  </div>
+
+  <form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)" class="student-form">
+    <div class="field">
+      <label for="id">ID</label>
+      <input
+        pInputText
+        type="number"
+        id="id"
+        name="id"
+        [(ngModel)]="student.id"
+        #idModel="ngModel"
+        required
+        [invalid]="idModel.invalid && (idModel.touched || studentForm.submitted)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input
+        pInputText
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="student.name"
+        #nameModel="ngModel"
+        required
+        minlength="2"
+        [invalid]="nameModel.invalid && (nameModel.touched || studentForm.submitted)"
+      />
+    </div>
+
+    <div class="field">
+      <label for="age">Age</label>
+      <input
+        pInputText
+        type="number"
+        id="age"
+        name="age"
+        [(ngModel)]="student.age"
+        #ageModel="ngModel"
+        required
+        min="1"
+        [invalid]="ageModel.invalid && (ageModel.touched || studentForm.submitted)"
+      />
+    </div>
+
+    <div class="actions">
+      <button pButton type="submit">
+        <span pButtonLabel>Save Student</span>
+      </button>
+    </div>
+  </form>
+</section>

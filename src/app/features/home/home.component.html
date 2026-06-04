@@ -1,0 +1,33 @@
+<section class="page home-page">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Angular 20 Standalone App</p>
+      <h1>Students CRUD with routing, services, and PrimeNG</h1>
+      <p class="lede">
+        This demo shows a real HTTP-backed flow with lazy loading, route parameters,
+        and a shared BehaviorSubject that keeps every view in sync.
+      </p>
+
+      <div class="actions">
+        <a pButton routerLink="/students" class="cta">
+          <span pButtonLabel>Open Students</span>
+        </a>
+        <a pButton routerLink="/about" severity="secondary" [outlined]="true">
+          <span pButtonLabel>Learn More</span>
+        </a>
+      </div>
+    </div>
+
+    <p-card class="hero-card">
+      <ng-template pTemplate="header">
+        <div class="hero-card-header">What is included</div>
+      </ng-template>
+
+      <ul class="highlights">
+        @for (item of highlights; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </p-card>
+  </div>
+</section>

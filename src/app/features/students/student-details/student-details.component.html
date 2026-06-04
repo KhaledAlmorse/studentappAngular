@@ -1,0 +1,34 @@
+<section class="page narrow">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Students</p>
+      <h1>Student details</h1>
+      <p>Full student information loaded from the API via route parameter.</p>
+    </div>
+    <a pButton routerLink="/students" severity="secondary" [outlined]="true">
+      <span pButtonLabel>Back to List</span>
+    </a>
+  </div>
+  @if (student$ | async; as student) {
+    <p-card>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">ID</span>
+          <div class="detail-value">{{ student.id }}</div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Name</span>
+          <div class="detail-value">{{ student.name }}</div>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Age</span>
+          <div class="detail-value">{{ student.age }} years old</div>
+        </div>
+      </div>
+    </p-card>
+  } @else {
+    <p-card>
+      <div class="loading-state">Loading student data...</div>
+    </p-card>
+  }
+</section>
